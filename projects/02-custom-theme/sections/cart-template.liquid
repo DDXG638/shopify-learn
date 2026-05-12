@@ -1,0 +1,64 @@
+<div class="cart container" data-section-id="{{ section.id }}">
+  <h1>{{ "cart.general.title" | t }}</h1>
+
+  {% if cart.item_count > 0 %}
+    <form action="{{ routes.cart_url }}" method="post" class="cart-form">
+      <div class="cart-items">
+        {% for item in cart.items %}
+          <div class="cart-item" data-line="{{ forloop.index }}">
+            <a href="{{ item.url }}" class="cart-item__image">
+              {{ item.image | image_url: width: 150 | image_tag:
+                alt: item.title | escape,
+                loading: 'lazy'
+              }}
+            </a>
+            <div class="cart-item__info">
+              <a href="{{ item.url }}">{{ item.title }}</a>
+              {% if item.variant.title != 'Default Title' %}
+                <p class="cart-item__variant">{{ item.variant.title }}</p>
+              {% endif %}
+              <div class="cart-item__price">
+                <span class="cart-item__qty">
+                  {{ "cart.general.quantity" | t }}:
+                  <input type="number" name="updates[]" value="{{ item.quantity }}"
+                         min="0" data-line="{{ forloop.index }}"
+                         aria-label="{{ "cart.general.quantity" | t }}">
+                </span>
+                <span>{{ item.line_price | money }}</span>
+              </div>
+            </div>
+            <button type="button" class="cart-item__remove"
+                    data-line="{{ forloop.index }}"
+                    aria-label="{{ "cart.general.remove" | t }}">
+              {% render 'icon', name: 'close' %}
+            </button>
+          </div>
+        {% endfor %}
+      </div>
+
+      <div class="cart-summary">
+        {% if cart.total_discount > 0 %}
+          <p>{{ "cart.general.savings" | t }}: {{ cart.total_discount | money }}</p>
+        {% endif %}
+        <p class="cart-total">
+          {{ "cart.general.total" | t }}: {{ cart.total_price | money }}
+        </p>
+        <button type="submit" name="checkout" class="btn btn-primary btn-full">
+          {{ "cart.general.checkout" | t }}
+        </button>
+      </div>
+    </form>
+  {% else %}
+    <p class="cart-empty">{{ "cart.general.empty" | t }}</p>
+    <a href="{{ routes.all_products_collection_url }}" class="btn btn-primary">
+      {{ "cart.general.continue_shopping" | t }}
+    </a>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "购物车",
+  "settings": []
+}
+{% endschema %}

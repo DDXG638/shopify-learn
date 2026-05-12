@@ -1,0 +1,27 @@
+<nav class="pagination" aria-label="{{ "accessibility.pagination" | t }}">
+  {% if paginate.previous %}
+    <a href="{{ paginate.previous.url }}" class="pagination__prev" rel="prev">
+      {% render 'icon', name: 'chevron-left' %}
+      {{ "general.pagination.previous" | t }}
+    </a>
+  {% endif %}
+
+  <div class="pagination__pages">
+    {% for part in paginate.parts %}
+      {% if part.is_link %}
+        <a href="{{ part.url }}" class="pagination__page">{{ part.title }}</a>
+      {% elsif part.title == paginate.current_page %}
+        <span class="pagination__page is-active" aria-current="page">{{ part.title }}</span>
+      {% else %}
+        <span class="pagination__gap">{{ part.title }}</span>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  {% if paginate.next %}
+    <a href="{{ paginate.next.url }}" class="pagination__next" rel="next">
+      {{ "general.pagination.next" | t }}
+      {% render 'icon', name: 'chevron-right' %}
+    </a>
+  {% endif %}
+</nav>

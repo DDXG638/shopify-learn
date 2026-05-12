@@ -1,0 +1,56 @@
+<div class="cart-overlay" id="cart-overlay" data-action="close-cart" hidden></div>
+
+<aside class="cart-drawer" id="cart-drawer" aria-label="{{ "cart.label" | t }}" hidden>
+  <div class="cart-drawer__header">
+    <h2>{{ "cart.general.title" | t }}</h2>
+    <button class="btn-icon" data-action="close-cart"
+            aria-label="{{ "accessibility.close" | t }}">
+      {% render 'icon', name: 'close' %}
+    </button>
+  </div>
+
+  <div class="cart-drawer__items" data-cart-items>
+    {% for item in cart.items %}
+      <div class="cart-drawer-item" data-line="{{ forloop.index }}">
+        <a href="{{ item.url }}" class="cart-drawer-item__image">
+          {{ item.image | image_url: width: 80 | image_tag:
+            alt: item.title | escape,
+            loading: 'lazy'
+          }}
+        </a>
+        <div class="cart-drawer-item__info">
+          <a href="{{ item.url }}" class="cart-drawer-item__title">{{ item.title }}</a>
+          <span class="cart-drawer-item__variant">{{ item.variant.title }}</span>
+          <div class="cart-drawer-item__bottom">
+            <span class="cart-drawer-item__qty">
+              {{ item.quantity }} &times; {{ item.price | money }}
+            </span>
+            <button class="cart-drawer-item__remove" data-line="{{ forloop.index }}"
+                    aria-label="{{ "cart.general.remove" | t }}">
+              {% render 'icon', name: 'close' %}
+            </button>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="cart-drawer__footer" data-cart-footer>
+    {% if cart.item_count > 0 %}
+      <div class="cart-drawer__total">
+        <span>{{ "cart.general.total" | t }}</span>
+        <span>{{ cart.total_price | money }}</span>
+      </div>
+      <a href="{{ routes.cart_url }}" class="btn btn-outline btn-full">
+        {{ "cart.general.view_cart" | t }}
+      </a>
+      <form action="{{ routes.cart_url }}" method="post">
+        <button type="submit" name="checkout" class="btn btn-primary btn-full">
+          {{ "cart.general.checkout" | t }}
+        </button>
+      </form>
+    {% else %}
+      <p class="cart-drawer__empty">{{ "cart.general.empty" | t }}</p>
+    {% endif %}
+  </div>
+</aside>

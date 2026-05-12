@@ -1,0 +1,56 @@
+<div class="product-card" data-product-handle="{{ product.handle }}">
+  <a href="{{ product.url }}" class="product-card__link">
+    <!-- 产品图片 -->
+    <div class="product-card__image">
+      {% if product.featured_image %}
+        {{ product.featured_image | image_url: width: 400 | image_tag:
+          alt: product.featured_image.alt | escape,
+          loading: 'lazy',
+          class: 'product-card__img'
+        }}
+        {% if product.images[1] %}
+          {{ product.images[1] | image_url: width: 400 | image_tag:
+            alt: product.images[1].alt | escape,
+            loading: 'lazy',
+            class: 'product-card__img product-card__img--hover'
+          }}
+        {% endif %}
+      {% else %}
+        {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+      {% endif %}
+
+      <!-- 产品标签 -->
+      <div class="product-card__badges">
+        {% if product.compare_at_price > product.price %}
+          {% assign discount_percent = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round %}
+          <span class="badge badge--sale">-{{ discount_percent }}%</span>
+        {% endif %}
+        {% if product.available == false %}
+          <span class="badge badge--soldout">{{ "products.product.sold_out" | t }}</span>
+        {% elsif product.tags contains 'new' %}
+          <span class="badge badge--new">{{ "products.product.new" | t }}</span>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- 产品信息 -->
+    <div class="product-card__info">
+      {% if show_vendor and product.vendor != blank %}
+        <p class="product-card__vendor">{{ product.vendor }}</p>
+      {% endif %}
+      <h3 class="product-card__title">{{ product.title }}</h3>
+
+      <div class="product-card__price">
+        {% if product.compare_at_price > product.price %}
+          <span class="price--original">{{ product.compare_at_price | money }}</span>
+          <span class="price--sale">{{ product.price | money }}</span>
+        {% else %}
+          <span class="price--current">{{ product.price | money }}</span>
+          {% if product.price_varies %}
+            <span class="price--from">{{ "products.product.from" | t }}</span>
+          {% endif %}
+        {% endif %}
+      </div>
+    </div>
+  </a>
+</div>

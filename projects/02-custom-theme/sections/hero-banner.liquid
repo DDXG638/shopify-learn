@@ -1,0 +1,100 @@
+{%- style -%}
+  .hero-banner-{{ section.id }} {
+    background-color: {{ section.settings.bg_color }};
+    min-height: {{ section.settings.height }}px;
+  }
+{%- endstyle -%}
+
+<section class="hero-banner hero-banner-{{ section.id }}">
+  {% if section.settings.image %}
+    <div class="hero-banner__image">
+      {{ section.settings.image | image_url: width: 1920 | image_tag:
+        loading: 'eager',
+        alt: section.settings.image.alt | escape,
+        class: 'hero-banner__img'
+      }}
+    </div>
+  {% endif %}
+
+  <div class="hero-banner__content container text-{{ section.settings.text_align }}">
+    <h2 class="hero-banner__title">{{ section.settings.title | escape }}</h2>
+    {% if section.settings.subtitle != blank %}
+      <p class="hero-banner__subtitle">{{ section.settings.subtitle | escape }}</p>
+    {% endif %}
+    {% if section.settings.button_text != blank %}
+      <a href="{{ section.settings.button_link }}" class="btn btn-primary">
+        {{ section.settings.button_text | escape }}
+      </a>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "首页横幅",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "背景图片"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "标题",
+      "default": "欢迎光临"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "副标题",
+      "default": "发现精选好物"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "按钮文字",
+      "default": "立即选购"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "按钮链接"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "背景色",
+      "default": "#f5f5f5"
+    },
+    {
+      "type": "select",
+      "id": "text_align",
+      "label": "文字对齐",
+      "options": [
+        { "value": "left", "label": "左" },
+        { "value": "center", "label": "中" },
+        { "value": "right", "label": "右" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "height",
+      "label": "高度",
+      "min": 300,
+      "max": 800,
+      "step": 50,
+      "default": 500,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "首页横幅",
+      "category": "横幅"
+    }
+  ]
+}
+{% endschema %}

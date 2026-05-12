@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "hero-banner": {
+      "type": "hero-banner",
+      "settings": {
+        "title": "欢迎光临 {{ shop.name }}",
+        "subtitle": "发现精选好物",
+        "image": ""
+      }
+    },
+    "featured-products": {
+      "type": "featured-products",
+      "settings": {
+        "title": "精选推荐",
+        "collection": "all",
+        "products_to_show": 8
+      }
+    }
+  },
+  "order": ["hero-banner", "featured-products"]
+}

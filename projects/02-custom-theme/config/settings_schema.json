@@ -1,0 +1,103 @@
+[
+  {
+    "name": "主题信息",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Shopify 学习项目 — 第二章实战主题"
+      }
+    ]
+  },
+  {
+    "name": "颜色",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_primary",
+        "label": "主色调",
+        "default": "#1a1a2e"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "强调色",
+        "default": "#e94560"
+      },
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "页面背景色",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "文字颜色",
+        "default": "#333333"
+      },
+      {
+        "type": "color",
+        "id": "color_border",
+        "label": "边框颜色",
+        "default": "#e5e5e5"
+      }
+    ]
+  },
+  {
+    "name": "排版",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "font_heading",
+        "label": "标题字体",
+        "default": "helvetica_n4"
+      },
+      {
+        "type": "font_picker",
+        "id": "font_body",
+        "label": "正文字体",
+        "default": "helvetica_n4"
+      },
+      {
+        "type": "range",
+        "id": "font_size_base",
+        "label": "基础字号",
+        "min": 14,
+        "max": 20,
+        "step": 1,
+        "default": 16,
+        "unit": "px"
+      }
+    ]
+  },
+  {
+    "name": "社交媒体",
+    "settings": [
+      {
+        "type": "url",
+        "id": "social_facebook",
+        "label": "Facebook 链接"
+      },
+      {
+        "type": "url",
+        "id": "social_instagram",
+        "label": "Instagram 链接"
+      }
+    ]
+  },
+  {
+    "name": "购物车",
+    "settings": [
+      {
+        "type": "select",
+        "id": "cart_type",
+        "label": "购物车类型",
+        "options": [
+          { "value": "drawer", "label": "抽屉式" },
+          { "value": "page", "label": "页面" }
+        ],
+        "default": "drawer"
+      }
+    ]
+  }
+]

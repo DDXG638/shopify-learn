@@ -1,0 +1,195 @@
+<article class="product-detail container"
+         data-product-id="{{ product.id }}"
+         data-section="{{ section.id }}">
+  <div class="product-detail__grid">
+    <!-- 左侧：产品图片 -->
+    <div class="product-detail__images">
+      {% if product.media.size > 0 %}
+        <div class="product-images">
+          {% for media in product.media %}
+            <div class="product-image {% if forloop.first %}is-active{% endif %}"
+                 data-media-id="{{ media.id }}">
+              {% case media.media_type %}
+                {% when 'image' %}
+                  {{ media | image_url: width: 800 | image_tag:
+                    loading: 'lazy',
+                    alt: media.alt | escape,
+                    class: 'product-image__img'
+                  }}
+                {% when 'video' %}
+                  {{ media | video_tag: autoplay: false, loop: true, controls: true }}
+                {% when 'external_video' %}
+                  {{ media | external_video_tag }}
+              {% endcase %}
+            </div>
+          {% endfor %}
+        </div>
+
+        <!-- 缩略图导航 -->
+        {% if product.media.size > 1 %}
+          <div class="product-thumbnails">
+            {% for media in product.media %}
+              <button class="thumbnail-btn {% if forloop.first %}is-active{% endif %}"
+                      data-media-id="{{ media.id }}">
+                {{ media.preview_image | image_url: width: 100 | image_tag:
+                  alt: media.alt | escape,
+                  loading: 'lazy'
+                }}
+              </button>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% else %}
+        <div class="product-image--placeholder">
+          {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- 右侧：产品信息 -->
+    <div class="product-detail__info">
+      {% if section.settings.show_vendor and product.vendor != blank %}
+        <p class="product-vendor">{{ product.vendor | link_to_vendor }}</p>
+      {% endif %}
+
+      <h1 class="product-title">{{ product.title }}</h1>
+
+      <!-- 价格 -->
+      <div class="product-price" data-product-price>
+        {% if product.compare_at_price > product.price %}
+          <span class="price--original">
+            {{ product.compare_at_price | money }}
+          </span>
+          <span class="price--sale">
+            {{ product.price | money }}
+          </span>
+          {% assign discount = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round %}
+          <span class="price--badge">-{{ discount }}%</span>
+        {% else %}
+          <span class="price--current">{{ product.price | money }}</span>
+        {% endif %}
+
+        {% if product.selected_or_first_available_variant.unit_price %}
+          <span class="price--unit">
+            {{ product.selected_or_first_available_variant.unit_price | money }}
+            / {{ product.selected_or_first_available_variant.unit_price_measurement.reference_unit }}
+          </span>
+        {% endif %}
+      </div>
+
+      <!-- 变体选择器 -->
+      {% unless product.has_only_default_variant %}
+        <variant-selector class="product-variants"
+                          data-url="{{ product.url }}"
+                          data-section="{{ section.id }}">
+          {% for option in product.options_with_values %}
+            <fieldset class="variant-option">
+              <legend>{{ option.name }}</legend>
+              {% if option.name == 'Color' or option.name == '颜色' %}
+                {% for value in option.values %}
+                  <label class="swatch-option">
+                    <input type="radio" name="{{ option.name | handleize }}"
+                           value="{{ value | escape }}"
+                           {% if option.selected_value == value %}checked{% endif %}>
+                    <span class="swatch-color" style="background-color: {{ value | handleize }}"></span>
+                    <span class="sr-only">{{ value }}</span>
+                  </label>
+                {% endfor %}
+              {% else %}
+                {% for value in option.values %}
+                  <label class="btn-option">
+                    <input type="radio" name="{{ option.name | handleize }}"
+                           value="{{ value | escape }}"
+                           {% if option.selected_value == value %}checked{% endif %}>
+                    <span>{{ value }}</span>
+                  </label>
+                {% endfor %}
+              {% endif %}
+            </fieldset>
+          {% endfor %}
+        </variant-selector>
+      {% endunless %}
+
+      <!-- 数量 + 加购 -->
+      <div class="product-form">
+        <div class="quantity-selector">
+          <button type="button" data-action="decrease-qty" aria-label="减少数量">-</button>
+          <input type="number" name="quantity" value="1" min="1"
+                 aria-label="{{ "products.product.quantity" | t }}">
+          <button type="button" data-action="increase-qty" aria-label="增加数量">+</button>
+        </div>
+
+        <button class="btn btn-primary btn-add-cart"
+                data-action="add-to-cart"
+                data-variant-id="{{ product.selected_or_first_available_variant.id }}"
+                {% unless product.available %}disabled{% endunless %}>
+          {% if product.available %}
+            {{ "products.product.add_to_cart" | t }}
+          {% else %}
+            {{ "products.product.sold_out" | t }}
+          {% endif %}
+        </button>
+
+        {% if product.available %}
+          <button class="btn btn-outline btn-buy-now"
+                  data-action="buy-now"
+                  data-variant-id="{{ product.selected_or_first_available_variant.id }}">
+            {{ "products.product.buy_now" | t }}
+          </button>
+        {% endif %}
+      </div>
+
+      <!-- 产品描述 -->
+      {% if product.description != blank %}
+        <div class="product-description rte">
+          {{ product.description }}
+        </div>
+      {% endif %}
+
+      <!-- 折叠面板：规格、物流等 -->
+      <div class="product-accordions">
+        {% if section.settings.show_shipping %}
+          <details class="accordion">
+            <summary>{{ "products.product.shipping" | t }}</summary>
+            <div class="accordion-content">
+              {{ section.settings.shipping_text | newline_to_br }}
+            </div>
+          </details>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</article>
+
+{% schema %}
+{
+  "name": "产品详情",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "显示供应商",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_share_buttons",
+      "label": "显示分享按钮",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_shipping",
+      "label": "显示物流信息",
+      "default": false
+    },
+    {
+      "type": "textarea",
+      "id": "shipping_text",
+      "label": "物流说明",
+      "default": "全国包邮，7 天无理由退换"
+    }
+  ]
+}
+{% endschema %}

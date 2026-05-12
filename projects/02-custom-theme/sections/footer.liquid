@@ -1,0 +1,98 @@
+<footer class="site-footer">
+  <div class="container footer__inner">
+    <!-- 店铺信息 -->
+    <div class="footer__brand">
+      <h3>{{ shop.name }}</h3>
+      {% if section.settings.show_social %}
+        <div class="social-links">
+          {% if settings.social_facebook != blank %}
+            <a href="{{ settings.social_facebook }}" target="_blank" rel="noopener">
+              {% render 'icon', name: 'facebook' %}
+            </a>
+          {% endif %}
+          {% if settings.social_instagram != blank %}
+            <a href="{{ settings.social_instagram }}" target="_blank" rel="noopener">
+              {% render 'icon', name: 'instagram' %}
+            </a>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- 导航链接 -->
+    {% if linklists[section.settings.footer_menu].links.size > 0 %}
+      <div class="footer__nav">
+        <h4>{{ linklists[section.settings.footer_menu].title }}</h4>
+        <ul>
+          {% for link in linklists[section.settings.footer_menu].links %}
+            <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+
+    <!-- Newsletter -->
+    {% if section.settings.show_newsletter %}
+      <div class="footer__newsletter">
+        <h4>{{ "newsletter.title" | t }}</h4>
+        {% form 'customer' %}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <div class="newsletter-form">
+            <input type="email" name="contact[email]"
+                   placeholder="{{ "newsletter.placeholder" | t }}" required>
+            <button type="submit">{{ "newsletter.submit" | t }}</button>
+          </div>
+          {% if form.posted_successfully %}
+            <p class="form-success">{{ "newsletter.success" | t }}</p>
+          {% endif %}
+        {% endform %}
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="footer__bottom container">
+    <p>&copy; {{ "now" | date: "%Y" }} {{ shop.name }}. {{ powered_by_link }}</p>
+    {% if section.settings.show_payment_icons %}
+      <div class="payment-icons">
+        {% for type in shop.enabled_payment_types %}
+          <span class="payment-icon">{{ type | replace: '_', ' ' }}</span>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "页脚",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "footer_menu",
+      "label": "页脚导航菜单",
+      "default": "footer"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_newsletter",
+      "label": "显示 Newsletter 订阅",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social",
+      "label": "显示社交媒体链接",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "label": "显示支付方式图标",
+      "default": true
+    }
+  ],
+  "presets": [
+    { "name": "页脚" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <title>
+    {{ page_title }}
+    {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+    {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+    {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+  </title>
+
+  {% if page_description %}
+    <meta name="description" content="{{ page_description | escape }}">
+  {% endif %}
+
+  <!-- 结构化数据 (JSON-LD) -->
+  {% render 'structured-data' %}
+
+  <!-- 核心 CSS -->
+  {{ 'base.css' | asset_url | stylesheet_tag }}
+
+  <!-- Shopify 必须的 head 注入（含 App Embed JS 等） -->
+  {{ content_for_header }}
+</head>
+
+<body class="template-{{ template.name }}">
+  <a class="skip-link" href="#main-content">{{ "accessibility.skip" | t }}</a>
+
+  {% section 'header' %}
+
+  <main id="main-content" role="main">
+    {{ content_for_layout }}
+  </main>
+
+  {% section 'footer' %}
+
+  <!-- 购物车抽屉 -->
+  {% render 'cart-drawer' %}
+
+  <!-- 核心 JS -->
+  <script src="{{ 'theme.js' | asset_url }}" defer></script>
+</body>
+</html>
