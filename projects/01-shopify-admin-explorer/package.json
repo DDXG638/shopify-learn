@@ -1,0 +1,21 @@
+{
+  "name": "shopify-admin-explorer",
+  "version": "1.0.0",
+  "description": "Shopify Admin API 探索工具 — 通过命令行交互式探索店铺数据",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "lint": "eslint src/",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@shopify/shopify-api": "^11.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.5.0"
+  }
+}
