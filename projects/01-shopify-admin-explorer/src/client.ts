@@ -1,4 +1,4 @@
-import { shopifyApi, ApiVersion } from "@shopify/shopify-api";
+import { shopifyApi, ApiVersion, Session } from "@shopify/shopify-api";
 import "@shopify/shopify-api/adapters/node";
 import type {
   ShopifyProduct,
@@ -22,7 +22,8 @@ function checkEnv() {
 /** REST API 请求封装 */
 async function rest<T>(path: string): Promise<T> {
   const { storeDomain, accessToken } = checkEnv();
-  const client = shopifyApi({
+
+  const shopify = shopifyApi({
     apiVersion: ApiVersion.January25,
     hostName: storeDomain,
     adminApiAccessToken: accessToken,
@@ -30,7 +31,17 @@ async function rest<T>(path: string): Promise<T> {
     apiSecretKey: "not-used-for-custom-apps",
     isEmbeddedApp: false,
   });
-  const response = await client.rest.get({ path });
+
+  const session = new Session({
+    id: "offline_app-session",
+    shop: storeDomain,
+    state: "not_used",
+    isOnline: false,
+    accessToken,
+  });
+
+  const restClient = new shopify.clients.Rest({ session });
+  const response = await restClient.get({ path });
   return response.body as T;
 }
 
