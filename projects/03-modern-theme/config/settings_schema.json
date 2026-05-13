@@ -22,7 +22,7 @@
         "type": "checkbox",
         "id": "dev_mode",
         "label": "开发模式（启用 Vite HMR）",
-        "default": false,
+        "default": true,
         "info": "本地开发时启用，生产环境请关闭"
       }
     ]

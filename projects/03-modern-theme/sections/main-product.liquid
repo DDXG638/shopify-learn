@@ -158,13 +158,13 @@
         <button class="btn btn-primary flex-1 min-w-[140px]"
                 :disabled="!isAvailable"
                 x-text="isAvailable ? '{{ "products.product.add_to_cart" | t }}' : '{{ "products.product.sold_out" | t }}'"
-                @click="Alpine.store('cart').addItem(currentVariantId, +$refs.qty.value)">
+                @click="$dispatch('add-to-cart', { variantId: currentVariantId, quantity: +$refs.qty.value })">
         </button>
 
         {% if product.available %}
           <button class="btn btn-outline"
                   :disabled="!isAvailable"
-                  @click="Alpine.store('cart').buyNow(currentVariantId)">
+                  @click="$dispatch('buy-now', { variantId: currentVariantId })">
             {{ "products.product.buy_now" | t }}
           </button>
         {% endif %}

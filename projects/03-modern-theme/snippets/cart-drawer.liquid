@@ -1,75 +1,78 @@
-<div class="fixed inset-0 bg-black/50 z-[200] transition-opacity duration-300"
-     id="cart-overlay"
-     x-data="cart"
-     :class="open ? 'opacity-100 visible' : 'opacity-0 invisible'"
-     @click="closeDrawer()"
-     x-cloak></div>
+<div x-data="cart"
+     @toggle-cart.window="toggle()"
+     @add-to-cart.window="addItem($event.detail.variantId, $event.detail.quantity); openDrawer()"
+     @buy-now.window="buyNow($event.detail.variantId)"
+     @keydown.escape.window="closeDrawer()">
+  <!-- 遮罩层 -->
+  <div class="fixed inset-0 bg-black/50 z-[200] transition-opacity duration-300"
+       :class="open ? 'opacity-100 visible' : 'opacity-0 invisible'"
+       @click="closeDrawer()"
+       x-cloak></div>
 
-<aside class="fixed top-0 right-0 w-[400px] max-w-[90vw] h-full bg-white z-[201]
-              flex flex-col shadow-2xl transition-transform duration-300"
-     id="cart-drawer"
-     x-data="cart"
-     :class="open ? 'translate-x-0' : 'translate-x-full'"
-     @keydown.escape.window="closeDrawer()"
-     x-cloak>
-  <div class="flex items-center justify-between px-4 py-3 border-b border-neutral-200">
-    <h2 class="font-heading font-bold text-lg">{{ "cart.general.title" | t }}</h2>
-    <button class="p-1 text-neutral-400 hover:text-accent transition-colors"
-            @click="closeDrawer()"
-            aria-label="{{ "accessibility.close" | t }}">
-      {% render 'icon', name: 'close' %}
-    </button>
-  </div>
+  <!-- 抽屉面板 -->
+  <aside class="fixed top-0 right-0 w-[400px] max-w-[90vw] h-full bg-white z-[201]
+                flex flex-col shadow-2xl transition-transform duration-300"
+       :class="open ? 'translate-x-0' : 'translate-x-full'"
+       x-cloak>
+    <div class="flex items-center justify-between px-4 py-3 border-b border-neutral-200">
+      <h2 class="font-heading font-bold text-lg">{{ "cart.general.title" | t }}</h2>
+      <button class="p-1 text-neutral-400 hover:text-accent transition-colors"
+              @click="closeDrawer()"
+              aria-label="{{ "accessibility.close" | t }}">
+        {% render 'icon', name: 'close' %}
+      </button>
+    </div>
 
-  <!-- 购物车列表 -->
-  <div class="flex-1 overflow-y-auto px-4 py-2" id="cart-items">
-    <template x-if="items.length === 0">
-      <p class="text-center text-neutral-500 py-12">{{ "cart.general.empty" | t }}</p>
-    </template>
+    <!-- 购物车列表 -->
+    <div class="flex-1 overflow-y-auto px-4 py-2">
+      <template x-if="items.length === 0">
+        <p class="text-center text-neutral-500 py-12">{{ "cart.general.empty" | t }}</p>
+      </template>
 
-    <template x-for="item in items" :key="item.line">
-      <div class="grid grid-cols-[auto_1fr] gap-3 py-3 border-b border-neutral-100">
-        <a :href="item.url" class="w-16 h-16 rounded-md overflow-hidden flex-shrink-0">
-          <img :src="item.image" width="80" :alt="item.title"
-               class="w-full h-full object-cover" loading="lazy">
-        </a>
-        <div class="min-w-0">
-          <a :href="item.url" class="text-sm font-medium line-clamp-2" x-text="item.title"></a>
-          <span class="text-xs text-neutral-500" x-text="item.variant_title"></span>
-          <div class="flex items-center justify-between mt-1">
-            <span class="text-sm"
-                  x-text="item.quantity + ' × ' + Shopify.formatMoney(item.price)"></span>
-            <button class="p-1 text-neutral-400 hover:text-accent transition-colors"
-                    @click="removeItem(item.line)"
-                    :aria-label="'{{ "cart.general.remove" | t }}'">
-              {% render 'icon', name: 'close' %}
-            </button>
+      <template x-for="item in items" :key="item.line">
+        <div class="grid grid-cols-[auto_1fr] gap-3 py-3 border-b border-neutral-100">
+          <a :href="item.url" class="w-16 h-16 rounded-md overflow-hidden flex-shrink-0">
+            <img :src="item.image" width="80" :alt="item.title"
+                 class="w-full h-full object-cover" loading="lazy">
+          </a>
+          <div class="min-w-0">
+            <a :href="item.url" class="text-sm font-medium line-clamp-2" x-text="item.title"></a>
+            <span class="text-xs text-neutral-500" x-text="item.variant_title"></span>
+            <div class="flex items-center justify-between mt-1">
+              <span class="text-sm"
+                    x-text="item.quantity + ' × ' + Shopify.formatMoney(item.price)"></span>
+              <button class="p-1 text-neutral-400 hover:text-accent transition-colors"
+                      @click="removeItem(item.line)"
+                      :aria-label="'{{ "cart.general.remove" | t }}'">
+                {% render 'icon', name: 'close' %}
+              </button>
+            </div>
           </div>
         </div>
-      </div>
-    </template>
-  </div>
+      </template>
+    </div>
 
-  <!-- 底部结算 -->
-  <div class="border-t border-neutral-200 px-4 py-3 space-y-3">
-    <template x-if="count > 0">
-      <div>
-        <div class="flex justify-between font-bold">
-          <span>{{ "cart.general.total" | t }}</span>
-          <span x-text="Shopify.formatMoney(total)"></span>
+    <!-- 底部结算 -->
+    <div class="border-t border-neutral-200 px-4 py-3 space-y-3">
+      <template x-if="count > 0">
+        <div>
+          <div class="flex justify-between font-bold">
+            <span>{{ "cart.general.total" | t }}</span>
+            <span x-text="Shopify.formatMoney(total)"></span>
+          </div>
+          <a href="/cart" class="btn btn-outline btn-full mt-2">
+            {{ "cart.general.view_cart" | t }}
+          </a>
+          <form action="/cart" method="post" class="mt-2">
+            <button type="submit" name="checkout" class="btn btn-primary btn-full">
+              {{ "cart.general.checkout" | t }}
+            </button>
+          </form>
         </div>
-        <a href="/cart" class="btn btn-outline btn-full mt-2">
-          {{ "cart.general.view_cart" | t }}
-        </a>
-        <form action="/cart" method="post" class="mt-2">
-          <button type="submit" name="checkout" class="btn btn-primary btn-full">
-            {{ "cart.general.checkout" | t }}
-          </button>
-        </form>
-      </div>
-    </template>
-  </div>
-</aside>
+      </template>
+    </div>
+  </aside>
+</div>
 
 <style>
   [x-cloak] { display: none !important; }

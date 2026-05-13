@@ -57,7 +57,7 @@
 
       <!-- 购物车 -->
       <button class="relative p-2 hover:text-accent transition-colors"
-              @click="Alpine.store('cart').open = !Alpine.store('cart').open"
+              @click="$dispatch('toggle-cart')"
               aria-label="{{ "cart.label" | t }}">
         {% render 'icon', name: 'cart' %}
         <span class="absolute -top-1 -right-1 bg-accent text-white text-[10px]

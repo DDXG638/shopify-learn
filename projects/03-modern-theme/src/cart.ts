@@ -28,18 +28,12 @@ export function cartData() {
     count: 0,
     total: 0,
 
-    /** 初始化 — 获取当前购物车状态 */
+    /** 初始化 — 获取当前购物车状态 + 绑定事件 */
     async init() {
       await this.refresh();
     },
 
     openDrawer() {
-      // 先 display:block，然后强制重排触发 transition
-      const drawer = document.getElementById("cart-drawer")!;
-      const overlay = document.getElementById("cart-overlay")!;
-      drawer.hidden = false;
-      overlay.hidden = false;
-      drawer.offsetHeight;
       this.open = true;
       document.body.style.overflow = "hidden";
     },
