@@ -1,3 +1,5 @@
+"use client";
+
 import { Page, Layout, Card, Text, BlockStack } from "@shopify/polaris";
 
 /** Dashboard 首页 — 展示已安装店铺的基础信息 */
