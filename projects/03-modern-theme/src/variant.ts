@@ -33,13 +33,21 @@ interface VariantInfo {
 export function variantData() {
   const el = document.querySelector<HTMLScriptElement>("[data-product-json]");
   if (!el?.textContent) {
-    throw new Error("未找到产品 JSON 数据");
+    console.warn("未找到产品 JSON 数据，变体选择器不启动");
+    return { product: null, selected: {}, currentVariantId: 0 };
   }
   const product: ProductData = JSON.parse(el.textContent);
 
+  if (!product.variants?.length) {
+    console.warn("产品无变体数据，变体选择器不启动");
+    return { product, selected: {}, currentVariantId: 0 };
+  }
+
   const selected: Record<string, string> = {};
-  product.options.forEach((opt) => {
-    selected[opt.name] = opt.selected_value || opt.values[0];
+  (product.options || []).forEach((opt) => {
+    if (opt.values?.length) {
+      selected[opt.name] = opt.selected_value || opt.values[0];
+    }
   });
 
   return {
@@ -52,8 +60,10 @@ export function variantData() {
     },
 
     get currentVariant(): VariantInfo | undefined {
+      if (!product?.variants || !product?.options) return undefined;
       return product.variants.find((v) =>
         product.options.every((opt) => {
+          if (!opt?.position) return false;
           const key = `option${opt.position}` as
             | "option1"
             | "option2"
