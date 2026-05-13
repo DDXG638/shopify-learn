@@ -10,6 +10,9 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint src/"
   },
+  "dependencies": {
+    "alpinejs": "^3.14.0"
+  },
   "devDependencies": {
     "@tailwindcss/vite": "^4.0.0",
     "@types/alpinejs": "^3.0.0",
