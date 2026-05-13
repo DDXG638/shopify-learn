@@ -16,6 +16,18 @@
     ]
   },
   {
+    "name": "开发设置",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "dev_mode",
+        "label": "开发模式（启用 Vite HMR）",
+        "default": false,
+        "info": "本地开发时启用，生产环境请关闭"
+      }
+    ]
+  },
+  {
     "name": "购物车",
     "settings": [
       { "type": "select", "id": "cart_type", "label": "购物车类型", "options": [{ "value": "drawer", "label": "抽屉式" }, { "value": "page", "label": "页面" }], "default": "drawer" }

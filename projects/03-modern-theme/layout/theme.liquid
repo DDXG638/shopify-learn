@@ -18,8 +18,8 @@
 
   {% render 'structured-data' %}
 
-  <!-- 开发模式用 Vite dev server，生产模式用构建产物 -->
-  {% if request.host contains "localhost" or request.host contains "127.0.0.1" %}
+  <!-- 本地开发模式：通过 Theme Editor 中「开发设置 → 开发模式」开关控制 -->
+  {% if settings.dev_mode %}
     <script type="module" src="http://localhost:5173/src/main.ts" defer></script>
   {% else %}
     {{ 'main.js' | asset_url | script_tag: defer: true }}
