@@ -1,0 +1,91 @@
+<footer class="bg-primary text-white mt-16">
+  <div class="page-container py-12">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <!-- 品牌 -->
+      <div>
+        <h3 class="text-lg font-heading font-bold">{{ shop.name }}</h3>
+        {% if section.settings.show_social %}
+          <div class="flex gap-4 mt-4">
+            {% if settings.social_facebook != blank %}
+              <a href="{{ settings.social_facebook }}" target="_blank" rel="noopener"
+                 class="p-1 opacity-80 hover:opacity-100 transition-opacity">
+                {% render 'icon', name: 'facebook' %}
+              </a>
+            {% endif %}
+            {% if settings.social_instagram != blank %}
+              <a href="{{ settings.social_instagram }}" target="_blank" rel="noopener"
+                 class="p-1 opacity-80 hover:opacity-100 transition-opacity">
+                {% render 'icon', name: 'instagram' %}
+              </a>
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- 导航 -->
+      {% if linklists[section.settings.footer_menu].links.size > 0 %}
+        <div>
+          <h4 class="font-semibold mb-3">{{ linklists[section.settings.footer_menu].title }}</h4>
+          <ul class="space-y-2 opacity-80">
+            {% for link in linklists[section.settings.footer_menu].links %}
+              <li>
+                <a href="{{ link.url }}" class="hover:opacity-100 text-sm">{{ link.title }}</a>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+
+      <!-- Newsletter -->
+      {% if section.settings.show_newsletter %}
+        <div>
+          <h4 class="font-semibold mb-3">{{ "newsletter.title" | t }}</h4>
+          {% form 'customer' %}
+            <input type="hidden" name="contact[tags]" value="newsletter">
+            <div class="flex gap-2">
+              <input type="email" name="contact[email]"
+                     class="flex-1 px-3 py-2 rounded-md text-neutral-800 text-sm
+                            focus:ring-2 focus:ring-accent outline-none"
+                     placeholder="{{ "newsletter.placeholder" | t }}" required>
+              <button type="submit"
+                      class="px-4 py-2 bg-accent text-white text-sm font-semibold
+                             rounded-md hover:bg-accent-dark transition-colors">
+                {{ "newsletter.submit" | t }}
+              </button>
+            </div>
+            {% if form.posted_successfully %}
+              <p class="text-sm text-success mt-2">{{ "newsletter.success" | t }}</p>
+            {% endif %}
+          {% endform %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="border-t border-white/20">
+    <div class="page-container py-4 flex flex-col md:flex-row justify-between
+                items-center gap-2 text-sm opacity-70">
+      <p>&copy; {{ "now" | date: "%Y" }} {{ shop.name }}. {{ powered_by_link }}</p>
+      {% if section.settings.show_payment_icons %}
+        <div class="flex flex-wrap gap-2">
+          {% for type in shop.enabled_payment_types %}
+            <span class="text-xs">{{ type | replace: "_", " " }}</span>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "页脚",
+  "settings": [
+    { "type": "link_list", "id": "footer_menu", "label": "页脚导航菜单", "default": "footer" },
+    { "type": "checkbox", "id": "show_newsletter", "label": "显示 Newsletter 订阅", "default": true },
+    { "type": "checkbox", "id": "show_social", "label": "显示社交媒体链接", "default": true },
+    { "type": "checkbox", "id": "show_payment_icons", "label": "显示支付图标", "default": true }
+  ],
+  "presets": [{ "name": "页脚" }]
+}
+{% endschema %}

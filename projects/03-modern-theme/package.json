@@ -1,0 +1,20 @@
+{
+  "name": "shopify-modern-theme",
+  "version": "1.0.0",
+  "description": "第三章实战 — 基于 Vite + Tailwind CSS + AlpineJS 的现代 Shopify 主题",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src/"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/alpinejs": "^3.0.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.5.0",
+    "vite": "^6.0.0"
+  }
+}

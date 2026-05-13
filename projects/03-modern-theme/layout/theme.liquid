@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <title>
+    {{ page_title }}
+    {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+    {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+    {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+  </title>
+
+  {% if page_description %}
+    <meta name="description" content="{{ page_description | escape }}">
+  {% endif %}
+
+  {% render 'structured-data' %}
+
+  <!-- 开发模式用 Vite dev server，生产模式用构建产物 -->
+  {% if request.host contains "localhost" or request.host contains "127.0.0.1" %}
+    <script type="module" src="http://localhost:5173/src/main.ts" defer></script>
+  {% else %}
+    {{ 'main.js' | asset_url | script_tag: defer: true }}
+    {{ 'global.css' | asset_url | stylesheet_tag }}
+  {% endif %}
+
+  {{ content_for_header }}
+</head>
+
+<body class="template-{{ template.name }} bg-white text-neutral-800 antialiased">
+  <a href="#main-content"
+     class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4
+            focus:z-[100] focus:bg-primary focus:text-white focus:px-4 focus:py-2">
+    {{ "accessibility.skip" | t }}
+  </a>
+
+  {% section 'header' %}
+
+  <main id="main-content" role="main">
+    {{ content_for_layout }}
+  </main>
+
+  {% section 'footer' %}
+
+  {% render 'cart-drawer' %}
+</body>
+</html>

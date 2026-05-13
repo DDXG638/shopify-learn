@@ -1,0 +1,63 @@
+<section class="relative flex items-center justify-center overflow-hidden"
+         style="background-color: {{ section.settings.bg_color }};
+                min-height: {{ section.settings.height }}px">
+  {% if section.settings.image %}
+    <div class="absolute inset-0">
+      {{ section.settings.image | image_url: width: 1920 | image_tag:
+        loading: 'eager',
+        alt: section.settings.image.alt | escape,
+        class: 'w-full h-full object-cover'
+      }}
+    </div>
+    <div class="absolute inset-0 bg-black/30"></div>
+  {% endif %}
+
+  <div class="relative z-10 text-center px-4 py-12
+              {{ section.settings.text_align }}">
+    <h2 class="font-heading text-3xl md:text-5xl font-bold
+               {% if section.settings.image %}text-white{% else %}text-primary{% endif %}">
+      {{ section.settings.title | escape }}
+    </h2>
+    {% if section.settings.subtitle != blank %}
+      <p class="mt-3 text-lg md:text-xl opacity-80
+                {% if section.settings.image %}text-white{% else %}text-neutral-600{% endif %}">
+        {{ section.settings.subtitle | escape }}
+      </p>
+    {% endif %}
+    {% if section.settings.button_text != blank %}
+      <a href="{{ section.settings.button_link }}"
+         class="inline-block mt-6 px-8 py-3 bg-accent text-white font-semibold
+                rounded-md hover:bg-accent-dark transition-colors">
+        {{ section.settings.button_text | escape }}
+      </a>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "首页横幅",
+  "tag": "section",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "背景图片" },
+    { "type": "text", "id": "title", "label": "标题", "default": "欢迎光临" },
+    { "type": "textarea", "id": "subtitle", "label": "副标题", "default": "发现精选好物" },
+    { "type": "text", "id": "button_text", "label": "按钮文字", "default": "立即选购" },
+    { "type": "url", "id": "button_link", "label": "按钮链接" },
+    { "type": "color", "id": "bg_color", "label": "背景色", "default": "#f5f5f5" },
+    {
+      "type": "select",
+      "id": "text_align",
+      "label": "文字对齐",
+      "options": [
+        { "value": "text-center", "label": "中" },
+        { "value": "text-left", "label": "左" },
+        { "value": "text-right", "label": "右" }
+      ],
+      "default": "text-center"
+    },
+    { "type": "range", "id": "height", "label": "高度", "min": 300, "max": 800, "step": 50, "default": 500, "unit": "px" }
+  ],
+  "presets": [{ "name": "首页横幅", "category": "横幅" }]
+}
+{% endschema %}

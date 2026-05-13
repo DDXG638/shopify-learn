@@ -1,0 +1,142 @@
+<header class="sticky top-0 z-50 bg-white border-b border-neutral-200"
+        x-data="mobileMenu">
+  <div class="page-container flex items-center justify-between h-16 gap-4">
+    <!-- Logo -->
+    <a href="{{ routes.root_url }}" class="flex-shrink-0">
+      {% if section.settings.logo %}
+        <img src="{{ section.settings.logo | image_url: width: 160 }}"
+             alt="{{ shop.name | escape }}"
+             width="{{ section.settings.logo_width }}"
+             height="{{ section.settings.logo_width | divided_by: section.settings.logo.aspect_ratio | round }}">
+      {% else %}
+        <span class="text-xl font-heading font-bold tracking-tight">{{ shop.name }}</span>
+      {% endif %}
+    </a>
+
+    <!-- 桌面端导航 -->
+    <nav class="hidden md:flex items-center gap-8">
+      {% for link in linklists[section.settings.menu].links %}
+        <div class="relative group">
+          <a href="{{ link.url }}"
+             class="text-sm font-medium hover:text-accent transition-colors
+                    {% if link.active %}text-accent{% endif %}">
+            {{ link.title }}
+          </a>
+          {% if link.links.size > 0 %}
+            <div class="absolute top-full left-0 mt-2 bg-white border border-neutral-200
+                        rounded-card shadow-lg py-2 min-w-[160px]
+                        opacity-0 invisible group-hover:opacity-100 group-hover:visible
+                        transition-all duration-200 z-50">
+              {% for child in link.links %}
+                <a href="{{ child.url }}"
+                   class="block px-4 py-2 text-sm hover:bg-neutral-50">
+                  {{ child.title }}
+                </a>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </nav>
+
+    <!-- 操作按钮 -->
+    <div class="flex items-center gap-3 ml-auto">
+      <!-- 搜索 -->
+      <button class="p-2 hover:text-accent transition-colors"
+              @click="$dispatch('toggle-search')"
+              aria-label="{{ "search.label" | t }}">
+        {% render 'icon', name: 'search' %}
+      </button>
+
+      <!-- 账户 -->
+      <a href="{{ routes.account_url }}"
+         class="p-2 hover:text-accent transition-colors"
+         aria-label="{{ "customer.account" | t }}">
+        {% render 'icon', name: 'user' %}
+      </a>
+
+      <!-- 购物车 -->
+      <button class="relative p-2 hover:text-accent transition-colors"
+              @click="Alpine.store('cart').open = !Alpine.store('cart').open"
+              aria-label="{{ "cart.label" | t }}">
+        {% render 'icon', name: 'cart' %}
+        <span class="absolute -top-1 -right-1 bg-accent text-white text-[10px]
+                     w-[18px] h-[18px] rounded-full flex items-center justify-center
+                     font-bold"
+              x-show="Alpine.store('cart').count > 0"
+              x-text="Alpine.store('cart').count"></span>
+      </button>
+
+      <!-- 移动端菜单按钮 -->
+      <button class="md:hidden p-2" @click="toggle()"
+              aria-label="{{ "accessibility.menu" | t }}">
+        {% render 'icon', name: 'menu' %}
+      </button>
+    </div>
+  </div>
+
+  <!-- 移动端菜单 -->
+  <nav class="md:hidden border-t border-neutral-200"
+       x-show="open"
+       x-transition.opacity.duration.200ms
+       @click.outside="open = false"
+       x-cloak>
+    <ul class="py-3 px-4 space-y-1">
+      {% for link in linklists[section.settings.menu].links %}
+        <li>
+          <a href="{{ link.url }}"
+             class="block py-2 text-sm font-medium"
+             {% if link.active %}aria-current="page"{% endif %}>
+            {{ link.title }}
+          </a>
+          {% if link.links.size > 0 %}
+            <ul class="ml-4 space-y-1">
+              {% for child in link.links %}
+                <li>
+                  <a href="{{ child.url }}" class="block py-1.5 text-sm text-neutral-600">
+                    {{ child.title }}
+                  </a>
+                </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </nav>
+</header>
+
+{% schema %}
+{
+  "name": "页头",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo 图片"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "label": "Logo 宽度",
+      "min": 50,
+      "max": 300,
+      "step": 10,
+      "default": 160,
+      "unit": "px"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "主导航菜单",
+      "default": "main-menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "label": "显示搜索",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

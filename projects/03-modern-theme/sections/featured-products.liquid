@@ -1,0 +1,40 @@
+{%- liquid
+  assign collection_handle = section.settings.collection
+  assign products = collections[collection_handle].products | default: collection.products
+-%}
+
+<section class="section-padding">
+  <div class="page-container">
+    {% if section.settings.title != blank %}
+      <h2 class="text-2xl md:text-3xl font-heading font-bold text-center mb-8">
+        {{ section.settings.title | escape }}
+      </h2>
+    {% endif %}
+
+    <div class="product-grid"
+         style="grid-template-columns: repeat({{ section.settings.columns_desktop }}, 1fr);
+                @media (max-width: 767px) { grid-template-columns: repeat(2, 1fr); }">
+      {% for product in products limit: section.settings.products_to_show %}
+        {% render 'product-card', product: product %}
+      {% else %}
+        <p class="col-span-full text-center text-neutral-500 py-12">
+          {{ "onboarding.collection_empty" | t }}
+        </p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "精选产品",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "title", "label": "标题", "default": "精选推荐" },
+    { "type": "collection", "id": "collection", "label": "产品集合" },
+    { "type": "range", "id": "products_to_show", "label": "展示产品数", "min": 2, "max": 12, "step": 1, "default": 8 },
+    { "type": "range", "id": "columns_desktop", "label": "桌面端列数", "min": 2, "max": 5, "step": 1, "default": 4 }
+  ],
+  "presets": [{ "name": "精选产品", "category": "产品" }]
+}
+{% endschema %}

@@ -1,0 +1,11 @@
+<div class="page-container py-20 text-center">
+  <h1 class="text-6xl font-heading font-bold text-neutral-200">404</h1>
+  <p class="mt-4 text-xl text-neutral-600">{{ "general.404.subtext" | t }}</p>
+  <a href="{{ routes.root_url }}" class="btn btn-primary mt-6">
+    {{ "general.404.link" | t }}
+  </a>
+</div>
+
+{% schema %}
+{ "name": "404 页面", "settings": [] }
+{% endschema %}

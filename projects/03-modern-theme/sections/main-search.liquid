@@ -1,0 +1,29 @@
+<div class="page-container py-8 md:py-12">
+  <h1 class="text-2xl font-heading font-bold mb-6">{{ "search.title" | t }}</h1>
+
+  <form action="{{ routes.search_url }}" method="get" class="flex gap-3 max-w-lg">
+    <input type="search" name="q" value="{{ search.terms | escape }}"
+           class="flex-1 px-4 py-3 border border-neutral-300 rounded-md
+                  focus:ring-2 focus:ring-primary focus:border-primary"
+           placeholder="{{ "search.placeholder" | t }}">
+    <button type="submit" class="btn btn-primary">{{ "search.submit" | t }}</button>
+  </form>
+
+  {% if search.performed %}
+    <p class="mt-6 text-neutral-500">{{ "search.results_count" | t: count: search.results_count }}</p>
+
+    {% if search.results_count > 0 %}
+      <div class="product-grid mt-6 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+        {% for item in search.results %}
+          {% if item.object_type == 'product' %}
+            {% render 'product-card', product: item %}
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endif %}
+</div>
+
+{% schema %}
+{ "name": "搜索页", "settings": [] }
+{% endschema %}

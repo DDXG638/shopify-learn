@@ -1,0 +1,34 @@
+<nav class="flex justify-center items-center gap-2 mt-12"
+     aria-label="{{ "accessibility.pagination" | t }}">
+  {% if paginate.previous %}
+    <a href="{{ paginate.previous.url }}" class="flex items-center gap-1 px-3 py-2 text-sm
+             text-neutral-600 hover:text-primary transition-colors" rel="prev">
+      {% render 'icon', name: 'chevron-left', size: 18 %}
+      {{ "general.pagination.previous" | t }}
+    </a>
+  {% endif %}
+
+  <div class="flex gap-1">
+    {% for part in paginate.parts %}
+      {% if part.is_link %}
+        <a href="{{ part.url }}" class="w-10 h-10 flex items-center justify-center text-sm
+                 rounded-md hover:bg-neutral-100 transition-colors">{{ part.title }}</a>
+      {% elsif part.title == paginate.current_page %}
+        <span class="w-10 h-10 flex items-center justify-center text-sm
+                     rounded-md bg-primary text-white font-bold"
+              aria-current="page">{{ part.title }}</span>
+      {% else %}
+        <span class="w-10 h-10 flex items-center justify-center text-sm
+                     text-neutral-400">{{ part.title }}</span>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  {% if paginate.next %}
+    <a href="{{ paginate.next.url }}" class="flex items-center gap-1 px-3 py-2 text-sm
+             text-neutral-600 hover:text-primary transition-colors" rel="next">
+      {{ "general.pagination.next" | t }}
+      {% render 'icon', name: 'chevron-right', size: 18 %}
+    </a>
+  {% endif %}
+</nav>

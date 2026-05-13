@@ -1,0 +1,64 @@
+<div class="page-container py-8 md:py-12">
+  <h1 class="text-2xl md:text-3xl font-heading font-bold">{{ "cart.general.title" | t }}</h1>
+
+  {% if cart.item_count > 0 %}
+    <form action="{{ routes.cart_url }}" method="post" class="mt-8">
+      <div class="space-y-4">
+        {% for item in cart.items %}
+          <div class="grid grid-cols-[auto_1fr_auto] gap-4 items-center py-4
+                      border-b border-neutral-200">
+            <a href="{{ item.url }}" class="w-20 h-20 rounded-md overflow-hidden flex-shrink-0">
+              {{ item.image | image_url: width: 120 | image_tag:
+                alt: item.title | escape,
+                loading: 'lazy',
+                class: 'w-full h-full object-cover'
+              }}
+            </a>
+            <div>
+              <a href="{{ item.url }}" class="font-medium">{{ item.title }}</a>
+              {% if item.variant.title != 'Default Title' %}
+                <p class="text-sm text-neutral-500">{{ item.variant.title }}</p>
+              {% endif %}
+              <div class="flex gap-4 items-center mt-1">
+                <span class="text-sm">{{ "cart.general.quantity" | t }}:
+                  <input type="number" name="updates[]" value="{{ item.quantity }}"
+                         min="0" class="w-14 px-2 py-1 border border-neutral-300 rounded text-sm">
+                </span>
+                <span class="font-medium">{{ item.line_price | money }}</span>
+              </div>
+            </div>
+            <button type="button"
+                    class="p-2 text-neutral-400 hover:text-accent transition-colors"
+                    onclick="fetch('/cart/change.js',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({line:{{ forloop.index }},quantity:0})}).then(()=>location.reload())"
+                    aria-label="{{ "cart.general.remove" | t }}">
+              {% render 'icon', name: 'close' %}
+            </button>
+          </div>
+        {% endfor %}
+      </div>
+
+      <div class="mt-8 text-right">
+        {% if cart.total_discount > 0 %}
+          <p class="text-sm text-accent">{{ "cart.general.savings" | t }}: {{ cart.total_discount | money }}</p>
+        {% endif %}
+        <p class="text-xl font-bold my-3">
+          {{ "cart.general.total" | t }}: {{ cart.total_price | money }}
+        </p>
+        <button type="submit" name="checkout" class="btn btn-primary">
+          {{ "cart.general.checkout" | t }}
+        </button>
+      </div>
+    </form>
+  {% else %}
+    <div class="text-center py-20">
+      <p class="text-lg text-neutral-500">{{ "cart.general.empty" | t }}</p>
+      <a href="{{ routes.all_products_collection_url }}" class="btn btn-primary mt-4">
+        {{ "cart.general.continue_shopping" | t }}
+      </a>
+    </div>
+  {% endif %}
+</div>
+
+{% schema %}
+{ "name": "购物车", "settings": [] }
+{% endschema %}
