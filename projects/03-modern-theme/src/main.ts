@@ -25,6 +25,9 @@ Alpine.data("mobileMenu", () => ({
   },
 }));
 
+// 挂载到 window，Liquid 模板中的内联 Alpine 代码需要
+(window as any).Alpine = Alpine;
+
 // 启动 Alpine
 Alpine.start();
 
