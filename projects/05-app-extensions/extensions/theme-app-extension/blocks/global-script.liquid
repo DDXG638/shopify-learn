@@ -1,0 +1,39 @@
+{% comment %}
+  App Embed — 全局注入脚本
+  在 App 安装后自动激活，注入到所有页面的 <head> 中
+  商家可在 Theme Editor → App Embeds 中禁用
+{% endcomment %}
+
+{% if block.settings.enabled %}
+  <script async
+          src="https://your-app.com/tracker.js"
+          data-shop="{{ shop.domain }}"
+          data-app-id="{{ app.id }}"
+          data-env="{{ block.settings.environment }}">
+  </script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "全局追踪脚本",
+  "target": "head",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "启用追踪",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "environment",
+      "label": "环境",
+      "options": [
+        { "value": "production", "label": "生产" },
+        { "value": "staging", "label": "测试" }
+      ],
+      "default": "production"
+    }
+  ]
+}
+{% endschema %}

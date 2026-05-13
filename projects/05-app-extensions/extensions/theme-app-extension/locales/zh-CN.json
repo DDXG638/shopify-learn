@@ -1,0 +1,35 @@
+{
+  "name": "产品徽章与评分",
+  "blocks": {
+    "product-badge": {
+      "name": "产品徽章",
+      "settings": {
+        "show_new": {
+          "label": "显示新品标签"
+        },
+        "new_text": {
+          "label": "NEW 标签文字"
+        }
+      }
+    },
+    "star-rating": {
+      "name": "产品评分",
+      "settings": {
+        "default_rating": {
+          "label": "默认评分"
+        },
+        "star_size": {
+          "label": "星星大小"
+        }
+      }
+    },
+    "global-script": {
+      "name": "全局脚本",
+      "settings": {
+        "enabled": {
+          "label": "启用"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{% comment %}
+  App Block — 产品评分
+  商家可在 Theme Editor 中拖拽到产品页或集合页
+{% endcomment %}
+
+<div class="star-rating-{{ block.id }}" {{ block.shopify_attributes }}
+     data-product-id="{{ product.id }}">
+  {% render 'star-rating', rating: block.settings.default_rating, size: block.settings.star_size %}
+</div>
+
+{% schema %}
+{
+  "name": "产品评分",
+  "target": "section",
+  "templates": ["product", "collection"],
+  "javascript": "star-rating.js",
+  "stylesheet": "star-rating.css",
+  "settings": [
+    {
+      "type": "range",
+      "id": "default_rating",
+      "label": "默认评分",
+      "min": 0,
+      "max": 5,
+      "step": 0.5,
+      "default": 4.5
+    },
+    {
+      "type": "range",
+      "id": "star_size",
+      "label": "星星大小",
+      "min": 12,
+      "max": 32,
+      "step": 2,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_count",
+      "label": "显示评价数",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

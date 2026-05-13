@@ -1,0 +1,30 @@
+# 第五章实战 — Shopify App 扩展配置
+name = "Shopify 学习 App 扩展"
+client_id = "your_client_id"
+application_url = "https://your-app.com"
+embedded = true
+
+[access_scopes]
+scopes = "read_products, write_products, read_themes, write_themes"
+
+[build]
+automatically_update_urls_on_dev = true
+dev_store_url = "your-dev-store.myshopify.com"
+
+# ===== Theme App Extension =====
+[[extensions]]
+type = "theme_app_extension"
+name = "产品徽章与评分"
+handle = "product-badge-rating"
+
+# ===== Checkout UI Extension =====
+[[extensions]]
+type = "checkout_ui_extension"
+name = "购物车商品一览"
+handle = "cart-review"
+
+# ===== Admin UI Extension =====
+[[extensions]]
+type = "admin_ui_extension"
+name = "产品管理操作"
+handle = "product-admin-actions"

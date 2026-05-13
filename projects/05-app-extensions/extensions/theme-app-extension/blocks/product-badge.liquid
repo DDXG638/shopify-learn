@@ -1,0 +1,172 @@
+{% comment %}
+  App Block — 产品徽章
+  商家可在 Theme Editor 中将此 Block 拖拽到产品页面
+{% endcomment %}
+
+{%- style -%}
+  .product-badge-{{ block.id }} {
+    display: flex;
+    flex-wrap: wrap;
+    gap: {{ block.settings.gap }}px;
+    margin: 1rem 0;
+  }
+  .product-badge-{{ block.id }} .badge-tag {
+    display: inline-block;
+    padding: 4px 10px;
+    font-size: {{ block.settings.font_size }}px;
+    font-weight: 600;
+    border-radius: 4px;
+    background: {{ block.settings.bg_color }};
+    color: {{ block.settings.text_color }};
+  }
+{%- endstyle -%}
+
+<div class="product-badge-{{ block.id }}" {{ block.shopify_attributes }}>
+  {% if block.settings.show_new and product.tags contains 'new' %}
+    <span class="badge-tag">{{ block.settings.new_text }}</span>
+  {% endif %}
+
+  {% if block.settings.show_sale and product.compare_at_price > product.price %}
+    <span class="badge-tag">
+      {{ block.settings.sale_text }}
+      {% assign discount = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round %}
+      {{ discount }}%
+    </span>
+  {% endif %}
+
+  {% if block.settings.show_bestseller and product.metafields.custom.bestseller == true %}
+    <span class="badge-tag">{{ block.settings.bestseller_text }}</span>
+  {% endif %}
+
+  {% if block.settings.show_custom_tag and block.settings.custom_tag_text != blank %}
+    {% assign tags_array = product.tags | split: ', ' %}
+    {% if tags_array contains block.settings.custom_tag_text %}
+      <span class="badge-tag"
+            style="background: {{ block.settings.custom_bg_color }};
+                   color: {{ block.settings.custom_text_color }}">
+        {{ block.settings.custom_tag_text }}
+      </span>
+    {% endif %}
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "产品徽章",
+  "target": "section",
+  "templates": ["product"],
+  "settings": [
+    {
+      "type": "header",
+      "content": "新品标签"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_new",
+      "label": "显示新品标签",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "new_text",
+      "label": "标签文字",
+      "default": "NEW"
+    },
+    {
+      "type": "header",
+      "content": "折扣标签"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sale",
+      "label": "显示折扣标签",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "sale_text",
+      "label": "折扣前缀",
+      "default": "SALE"
+    },
+    {
+      "type": "header",
+      "content": "热销标签"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_bestseller",
+      "label": "显示热销标签",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "bestseller_text",
+      "label": "标签文字",
+      "default": "🔥 热销"
+    },
+    {
+      "type": "header",
+      "content": "自定义标签"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_custom_tag",
+      "label": "显示自定义标签",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "custom_tag_text",
+      "label": "匹配的产品标签名"
+    },
+    {
+      "type": "color",
+      "id": "custom_bg_color",
+      "label": "背景色",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "custom_text_color",
+      "label": "文字颜色",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "样式"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "默认背景色",
+      "default": "#1a1a2e"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "默认文字颜色",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "label": "字号",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "标签间距",
+      "min": 2,
+      "max": 20,
+      "step": 2,
+      "default": 6,
+      "unit": "px"
+    }
+  ]
+}
+{% endschema %}

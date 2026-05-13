@@ -1,0 +1,6 @@
+type = "admin_ui_extension"
+name = "产品管理操作"
+handle = "product-admin-actions"
+
+[extensions.targeting]
+target = "admin.product-details.block.render"

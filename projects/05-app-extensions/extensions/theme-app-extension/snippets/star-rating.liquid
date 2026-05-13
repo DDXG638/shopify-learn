@@ -1,0 +1,16 @@
+<div class="star-rating" role="img" aria-label="{{ rating }} 星评分">
+  <div class="stars" style="--star-size: {{ size | default: 16 }}px;">
+    {% for i in (1..5) %}
+      {% assign star_value = i | times: 1.0 %}
+      {% assign diff = rating | minus: star_value %}
+
+      {% if diff >= 0 %}
+        <span class="star star--full">★</span>
+      {% elsif diff > -1 %}
+        <span class="star star--half">★</span>
+      {% else %}
+        <span class="star star--empty">☆</span>
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>

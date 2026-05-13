@@ -1,0 +1,21 @@
+{
+  "name": "shopify-app-extensions",
+  "version": "1.0.0",
+  "description": "第五章实战 — Shopify App 扩展（Theme + Checkout + Admin）",
+  "type": "module",
+  "scripts": {
+    "dev": "shopify app dev",
+    "deploy": "shopify app deploy",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@shopify/ui-extensions-react": "^2025.1.0",
+    "react": "^18.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.0",
+    "@shopify/app": "^3.0.0",
+    "@shopify/cli": "^3.0.0",
+    "typescript": "^5.5.0"
+  }
+}

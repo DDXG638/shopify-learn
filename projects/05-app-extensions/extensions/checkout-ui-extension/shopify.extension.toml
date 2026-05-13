@@ -1,0 +1,9 @@
+type = "checkout_ui_extension"
+name = "购物车商品一览"
+handle = "cart-review"
+
+[extensions.targeting]
+target = "purchase.checkout.block.render"
+
+[extensions.targeting.can_place]
+on_pages = ["checkout", "thank_you"]
