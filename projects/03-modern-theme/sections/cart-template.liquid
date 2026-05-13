@@ -8,11 +8,10 @@
           <div class="grid grid-cols-[auto_1fr_auto] gap-4 items-center py-4
                       border-b border-neutral-200">
             <a href="{{ item.url }}" class="w-20 h-20 rounded-md overflow-hidden flex-shrink-0">
-              {{ item.image | image_url: width: 120 | image_tag:
-                alt: item.title | escape,
-                loading: 'lazy',
-                class: 'w-full h-full object-cover'
-              }}
+              <img src="{{ item.image | image_url: width: 120 }}"
+                   alt="{{ item.title | escape }}"
+                   loading="lazy"
+                   class="w-full h-full object-cover">
             </a>
             <div>
               <a href="{{ item.url }}" class="font-medium">{{ item.title }}</a>

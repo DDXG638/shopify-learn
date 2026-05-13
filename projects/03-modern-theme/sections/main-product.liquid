@@ -11,11 +11,10 @@
                  x-ref="image{{ forloop.index0 }}">
               {% case media.media_type %}
                 {% when 'image' %}
-                  {{ media | image_url: width: 800 | image_tag:
-                    loading: 'lazy',
-                    alt: media.alt | escape,
-                    class: 'w-full h-auto rounded-card'
-                  }}
+                  <img src="{{ media | image_url: width: 800 }}"
+                       alt="{{ media.alt | escape }}"
+                       loading="lazy"
+                       class="w-full h-auto rounded-card">
                 {% when 'video' %}
                   {{ media | video_tag: autoplay: false, loop: true, controls: true,
                     class: 'w-full rounded-card'
@@ -34,11 +33,10 @@
                              overflow-hidden border-2
                              {% if forloop.first %}border-primary{% else %}border-transparent{% endif %}
                              hover:border-primary/50 transition-colors">
-                {{ media.preview_image | image_url: width: 120 | image_tag:
-                  alt: media.alt | escape,
-                  loading: 'lazy',
-                  class: 'w-full h-full object-cover'
-                }}
+                <img src="{{ media.preview_image | image_url: width: 120 }}"
+                     alt="{{ media.alt | escape }}"
+                     loading="lazy"
+                     class="w-full h-full object-cover">
               </button>
             {% endfor %}
           </div>

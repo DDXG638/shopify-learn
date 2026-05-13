@@ -3,11 +3,10 @@
                 min-height: {{ section.settings.height }}px">
   {% if section.settings.image %}
     <div class="absolute inset-0">
-      {{ section.settings.image | image_url: width: 1920 | image_tag:
-        loading: 'eager',
-        alt: section.settings.image.alt | escape,
-        class: 'w-full h-full object-cover'
-      }}
+      <img src="{{ section.settings.image | image_url: width: 1920 }}"
+           alt="{{ section.settings.image.alt | escape }}"
+           loading="eager"
+           class="w-full h-full object-cover">
     </div>
     <div class="absolute inset-0 bg-black/30"></div>
   {% endif %}
