@@ -1,4 +1,10 @@
-import type { CartItem } from "./main";
+import Alpine from "alpinejs";
+import type { CartItem, CartStore } from "./main";
+
+/** 类型安全的 cart store 访问 */
+function cartStore(): CartStore {
+  return Alpine.store("cart") as CartStore;
+}
 
 interface CartResponse {
   item_count: number;
@@ -93,7 +99,7 @@ export function cartData() {
       this.items = cart.items;
       this.count = cart.item_count;
       this.total = cart.total_price;
-      Alpine.store("cart").count = cart.item_count;
+      cartStore().count = cart.item_count;
     },
 
     /** 立即购买 */

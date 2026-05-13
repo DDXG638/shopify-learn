@@ -38,3 +38,12 @@ export interface CartItem {
   price: number;
   line: number;
 }
+
+export interface CartStore {
+  open: boolean;
+  count: number;
+  items: CartItem[];
+  total: number;
+  addItem: (variantId: number, quantity?: number) => Promise<void>;
+  buyNow: (variantId: number) => Promise<void>;
+}
