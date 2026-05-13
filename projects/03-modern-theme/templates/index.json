@@ -3,7 +3,7 @@
     "hero-banner": {
       "type": "hero-banner",
       "settings": {
-        "title": "欢迎光临 {{ shop.name }}",
+        "title": "欢迎光临",
         "subtitle": "发现精选好物，尽享品质生活",
         "button_text": "立即选购",
         "button_link": "/collections/all"
