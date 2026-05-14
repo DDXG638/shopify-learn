@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+import { Suspense, cache } from "react";
 import { Metadata } from "next";
 import Link from "next/link";
 import { storefront } from "@/lib/storefront";
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 interface Props { params: { handle: string } }
 
-async function getProduct(handle: string): Promise<Product> {
+const getProduct = cache(async (handle: string): Promise<Product> => {
   const data = await storefront<{ productByHandle: Product }>(
     `query getProduct($handle: String!) {
       productByHandle(handle: $handle) { id title handle description descriptionHtml
@@ -48,7 +48,7 @@ async function getProduct(handle: string): Promise<Product> {
     { revalidate: 300, tags: [`product-${handle}`] }
   );
   return data.productByHandle;
-}
+});
 
 export default async function ProductPage({ params }: Props) {
   const product = await getProduct(params.handle);
