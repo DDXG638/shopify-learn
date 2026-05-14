@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import type { ProductVariant } from "@/lib/types";
-import { formatPrice } from "@/lib/cart-utils";
+import { formatPrice } from "@/lib/utils";
 
 interface Props {
   variants: ProductVariant[];

@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { getAuthToken } from "@/lib/auth";
 import { getCustomer } from "@/lib/queries";
-import { formatPrice } from "@/lib/cart-utils";
+import { formatPrice } from "@/lib/utils";
 
 export default async function AccountPage() {
   const token = await getAuthToken();

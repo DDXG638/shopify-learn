@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { getOrCreateCart, formatPrice } from "@/lib/cart-utils";
+import { getOrCreateCart } from "@/lib/cart-utils";
+import { formatPrice } from "@/lib/utils";
 
 export default async function CartPage() {
   const cart = await getOrCreateCart();

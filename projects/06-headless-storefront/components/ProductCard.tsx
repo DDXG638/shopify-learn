@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Product } from "@/lib/types";
-import { formatPrice } from "@/lib/cart-utils";
+import { formatPrice } from "@/lib/utils";
 
 interface Props {
   product: Pick<Product, "id" | "title" | "handle" | "featuredImage" | "priceRange">;

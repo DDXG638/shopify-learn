@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { getProduct, getAllProductHandles } from "@/lib/queries";
-import { formatPrice } from "@/lib/cart-utils";
+import { formatPrice } from "@/lib/utils";
 import { AddToCartButton } from "@/components/AddToCartButton";
 
 export const revalidate = 300;

@@ -24,15 +24,3 @@ export async function getOrCreateCart(): Promise<Cart> {
   return newCart;
 }
 
-/** 格式化价格 */
-export function formatPrice(amount: string, currencyCode: string): string {
-  const num = parseFloat(amount);
-  try {
-    return new Intl.NumberFormat("zh-CN", {
-      style: "currency",
-      currency: currencyCode,
-    }).format(num);
-  } catch {
-    return `${currencyCode} ${amount}`;
-  }
-}
