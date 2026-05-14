@@ -3,5 +3,5 @@ import { clearAuthToken } from "@/lib/auth";
 
 export async function POST() {
   await clearAuthToken();
-  return NextResponse.json({ success: true });
+  return NextResponse.redirect(new URL("/", process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"));
 }
