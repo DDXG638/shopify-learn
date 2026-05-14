@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { getFeaturedProducts } from "@/lib/queries";
+import { getAuthToken } from "@/lib/auth";
 import { ProductCard } from "@/components/ProductCard";
 
 export default async function HomePage() {
   const products = await getFeaturedProducts(8);
+  const token = await getAuthToken();
 
   return (
     <div>
@@ -16,6 +18,15 @@ export default async function HomePage() {
             <Link href="/search" className="text-sm hover:text-black/70">
               Search
             </Link>
+            {token ? (
+              <Link href="/account" className="text-sm hover:text-black/70">
+                Account
+              </Link>
+            ) : (
+              <Link href="/auth/login" className="text-sm hover:text-black/70">
+                Login
+              </Link>
+            )}
             <Link href="/cart" className="text-sm font-medium">
               Cart
             </Link>

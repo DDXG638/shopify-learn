@@ -1,5 +1,5 @@
 import { storefront } from "./storefront";
-import type { Product, Collection, Cart } from "./types";
+import type { Product, Collection, Cart, Customer, CustomerAccessToken } from "./types";
 
 // ===== GraphQL Queries & Mutations =====
 
@@ -243,18 +243,124 @@ export async function removeCartLine(cartId: string, lineId: string) {
       cartLinesRemove(cartId: $cartId, lineIds: $lineIds) {
         cart { id checkoutUrl totalQuantity
           cost { totalAmount { amount currencyCode } }
-          lines(first: 50) {
-            edges { node { id quantity
-              merchandise { ... on ProductVariant { id title
-                image { url altText }
-                price { amount currencyCode }
-              }}
-            }}
-          }
+          lines(first: 50) { edges { node { id quantity
+            merchandise { ... on ProductVariant { id title } }
+          }}}
         }
       }
     }`,
     { cartId, lineIds: [lineId] }
   );
   return data.cartLinesRemove.cart;
+}
+
+// ===== 客户认证 =====
+
+/** 客户注册 */
+export async function customerCreate(input: {
+  email: string;
+  password: string;
+  firstName?: string;
+  lastName?: string;
+}) {
+  const data = await storefront<{
+    customerCreate: { customer: Customer | null; customerUserErrors: { message: string }[] };
+  }>(
+    `mutation customerCreate($input: CustomerCreateInput!) {
+      customerCreate(input: $input) {
+        customer { id firstName lastName email displayName }
+        customerUserErrors { message field }
+      }
+    }`,
+    { input }
+  );
+  return data.customerCreate;
+}
+
+/** 登录 → 获取 access token */
+export async function customerAccessTokenCreate(email: string, password: string) {
+  const data = await storefront<{
+    customerAccessTokenCreate: {
+      customerAccessToken: CustomerAccessToken | null;
+      customerUserErrors: { message: string }[];
+    };
+  }>(
+    `mutation customerAccessTokenCreate($input: CustomerAccessTokenCreateInput!) {
+      customerAccessTokenCreate(input: $input) {
+        customerAccessToken { accessToken expiresAt }
+        customerUserErrors { message }
+      }
+    }`,
+    { input: { email, password } }
+  );
+  return data.customerAccessTokenCreate;
+}
+
+/** 退出登录 → 销毁 access token */
+export async function customerAccessTokenDelete(token: string) {
+  const data = await storefront<{
+    customerAccessTokenDelete: { deletedAccessToken: string | null };
+  }>(
+    `mutation customerAccessTokenDelete($customerAccessToken: String!) {
+      customerAccessTokenDelete(customerAccessToken: $customerAccessToken) {
+        deletedAccessToken
+      }
+    }`,
+    { customerAccessToken: token }
+  );
+  return data.customerAccessTokenDelete;
+}
+
+/** 获取已登录客户信息 */
+export async function getCustomer(token: string): Promise<Customer | null> {
+  const data = await storefront<{ customer: Customer | null }>(
+    `query getCustomer($customerAccessToken: String!) {
+      customer(customerAccessToken: $customerAccessToken) {
+        id firstName lastName email displayName phone
+        defaultAddress { address1 city province zip country }
+        addresses(first: 5) {
+          edges { node { id address1 city province zip country } }
+        }
+        orders(first: 20) {
+          edges { node { name orderNumber processedAt financialStatus fulfillmentStatus
+            totalPrice { amount currencyCode }
+          }}
+        }
+      }
+    }`,
+    { customerAccessToken: token }
+  );
+  return data.customer;
+}
+
+/** 续期 access token（token 过期前调用） */
+export async function customerAccessTokenRenew(token: string) {
+  const data = await storefront<{
+    customerAccessTokenRenew: {
+      customerAccessToken: CustomerAccessToken | null;
+      userErrors: { message: string }[];
+    };
+  }>(
+    `mutation customerAccessTokenRenew($customerAccessToken: String!) {
+      customerAccessTokenRenew(customerAccessToken: $customerAccessToken) {
+        customerAccessToken { accessToken expiresAt }
+        userErrors { message }
+      }
+    }`,
+    { customerAccessToken: token }
+  );
+  return data.customerAccessTokenRenew;
+}
+
+/** 发送密码重置邮件 */
+export async function customerRecover(email: string) {
+  const data = await storefront<{
+    customerRecover: { customerUserErrors: { message: string }[] };
+  }>(
+    `mutation customerRecover($email: String!) {
+      customerRecover(email: $email) { customerUserErrors { message } }
+    }`,
+    { email }
+  );
+  return data.customerRecover;
 }

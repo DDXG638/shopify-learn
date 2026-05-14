@@ -87,3 +87,42 @@ export interface Cart {
   };
   lines: { edges: { node: CartLine }[] };
 }
+
+/** 客户相关类型 */
+
+export interface CustomerAddress {
+  id: string;
+  address1: string;
+  address2?: string;
+  city: string;
+  province: string;
+  zip: string;
+  country: string;
+  phone?: string;
+}
+
+export interface CustomerOrder {
+  orderNumber: number;
+  name: string;
+  processedAt: string;
+  fulfillmentStatus: string;
+  financialStatus: string;
+  totalPrice: MoneyV2;
+}
+
+export interface Customer {
+  id: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone?: string;
+  displayName: string;
+  defaultAddress?: CustomerAddress;
+  addresses: { edges: { node: CustomerAddress }[] };
+  orders: { edges: { node: CustomerOrder }[] };
+}
+
+export interface CustomerAccessToken {
+  accessToken: string;
+  expiresAt: string;
+}
