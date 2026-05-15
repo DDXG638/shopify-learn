@@ -25,9 +25,10 @@ export async function POST(req: NextRequest) {
 
     switch (type) {
       case "product":
-        // 产品变更 → 重新验证产品详情页和首页精选产品
+        // 产品变更 → 刷新产品详情页 + 数据层缓存 + 首页精选
         if (handle) {
           revalidatePath(`/products/${handle}`);
+          revalidateTag(`product-${handle}`);
         }
         revalidateTag("featured-products");
         break;
