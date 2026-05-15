@@ -1,0 +1,35 @@
+{
+  "common": {
+    "home": "Home",
+    "search": "Search",
+    "cart": "Cart",
+    "login": "Login",
+    "account": "Account",
+    "back": "Back",
+    "loading": "Loading..."
+  },
+  "product": {
+    "add_to_cart": "Add to Cart",
+    "sold_out": "Sold Out",
+    "variant": "Variant",
+    "description": "Description"
+  },
+  "cart": {
+    "title": "Shopping Cart",
+    "empty": "Your cart is empty",
+    "checkout": "Checkout",
+    "total": "Total",
+    "items": "items",
+    "qty": "Qty"
+  },
+  "search": {
+    "placeholder": "Search products...",
+    "results": "{count} results for \"{query}\"",
+    "no_results": "No results found."
+  },
+  "shipping": {
+    "title": "Shipping",
+    "free": "Free Shipping",
+    "estimated": "Estimated delivery: {range}"
+  }
+}

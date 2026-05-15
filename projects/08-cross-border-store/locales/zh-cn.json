@@ -1,0 +1,35 @@
+{
+  "common": {
+    "home": "首页",
+    "search": "搜索",
+    "cart": "购物车",
+    "login": "登录",
+    "account": "我的",
+    "back": "返回",
+    "loading": "加载中..."
+  },
+  "product": {
+    "add_to_cart": "加入购物车",
+    "sold_out": "已售罄",
+    "variant": "规格",
+    "description": "商品描述"
+  },
+  "cart": {
+    "title": "购物车",
+    "empty": "购物车是空的",
+    "checkout": "立即结账",
+    "total": "合计",
+    "items": "件",
+    "qty": "数量"
+  },
+  "search": {
+    "placeholder": "搜索商品...",
+    "results": "找到 {count} 个与 \"{query}\" 相关的结果",
+    "no_results": "没有找到相关商品"
+  },
+  "shipping": {
+    "title": "物流信息",
+    "free": "包邮",
+    "estimated": "预计 {range} 送达"
+  }
+}
